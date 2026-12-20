@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marrakech packing lists</title>
-<meta name="claude:search" content="Two tick-off packing checklists for a one-week city trip to Marrakech in December, one for him and one for her. Tap an item to mark it packed, watch each list's progress bar fill, add your own items or reset a list. Warm terracotta and blue colours with a drawn Moroccan arch; a travel packing checklist or to-do list.">
+<meta name="claude:search" content="Two tick-off packing checklists for a one-week city trip to Marrakech in December, one for him and one for her. Tap an item to mark it packed, watch each list's progress bar fill, add your own items or reset a list. Ticks sync live between everyone who has the page open, and a drawing shows which plug types fit. Warm terracotta and blue colours with a drawn Moroccan arch; a travel packing checklist or to-do list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@ header{background:var(--head);color:#fff6ee}
 header div.in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 h1{font:700 clamp(32px,6vw,52px)/1.05 Rubik,system-ui,sans-serif;margin:0 0 12px}
 header p{margin:0;max-width:62ch;font-size:17px}
+header .sync{margin-top:10px;font-size:14px;opacity:.85}
 header svg{width:clamp(84px,16vw,160px);height:auto;display:block;margin-bottom:calc(-1*clamp(24px,4vw,56px))}
 main{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,56px)}
 section{--c:var(--blue)}
@@ -45,6 +46,11 @@ input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border
 .btn{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--c);background:var(--c);color:var(--bg);font-weight:600}
 .ghost{background:none;color:var(--c)}
 .foot{margin-top:16px}
+.plugs{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 32px;align-items:center;padding-bottom:0}
+.plugs svg{width:100%;height:auto;display:block}
+.plugs h2{color:var(--ink);margin-bottom:8px}
+.plugs p{margin:0;max-width:62ch}
+@media(max-width:640px){.plugs{grid-template-columns:minmax(0,1fr)}.plugs svg{max-width:340px}}
 small{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -54,6 +60,7 @@ small{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;
 <div>
 <h1>Marrakech packing lists</h1>
 <p>One week in December, city only. Days around 18–20 °C and sunny, nights down to about 5 °C, so pack layers and cover up in the medina. Tap an item when it's in the bag.</p>
+<p class="sync" id="sync">Connecting…</p>
 </div>
 <svg viewBox="0 0 160 200" aria-hidden="true">
 <path d="M0 200V70Q0 0 80 0T160 70V200Z" fill="#8e3420"/>
@@ -64,13 +71,30 @@ small{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;
 <path d="M34 92Q34 62 50 50A46 46 0 0 1 80 42V60A30 30 0 0 0 48 96Z" fill="#fff" opacity=".12"/>
 </svg>
 </div></header>
+<div class="band plugs" id="plugs">
+<svg viewBox="0 0 340 150" role="img" aria-label="Front view of a type C plug, slim with two round pins, and a type E plug, round with two round pins and a hole for the socket's earth pin">
+<rect x="14" y="36" width="132" height="64" rx="32" fill="#f7f1ec" stroke="#8e7a6e" stroke-width="3"/>
+<rect x="22" y="42" width="116" height="20" rx="10" fill="#fff" opacity=".6"/>
+<circle cx="52" cy="68" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/><circle cx="108" cy="68" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/>
+<text x="80" y="134" text-anchor="middle" fill="currentColor" font-family="Rubik,system-ui,sans-serif" font-size="18" font-weight="700">Type C</text>
+<circle cx="250" cy="68" r="52" fill="#f7f1ec" stroke="#8e7a6e" stroke-width="3"/>
+<path d="M210 48A46 46 0 0 1 290 48" stroke="#fff" stroke-width="10" fill="none" opacity=".6" stroke-linecap="round"/>
+<circle cx="250" cy="34" r="9" fill="#5a4a42"/>
+<circle cx="222" cy="74" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/><circle cx="278" cy="74" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/>
+<text x="250" y="142" text-anchor="middle" fill="currentColor" font-family="Rubik,system-ui,sans-serif" font-size="18" font-weight="700">Type E</text>
+</svg>
+<div>
+<h2>Plugs to bring</h2>
+<p>Sockets in Marrakech take type C and type E plugs at 220 V, like most of mainland Europe. Round two-pin European plugs, including the chunkier grounded kind, usually fit straight in. You only need an adapter for flat-pin plugs, such as UK or US ones. Phone and laptop chargers marked 100–240 V work as they are.</p>
+</div>
+</div>
 <main class="band" id="lists"></main>
-<small>Ticks are saved in this browser only. Items marked "shared" only need packing once; ticking one ticks it on both lists.</small>
+<small>Items marked "shared" only need packing once; ticking one ticks it on both lists.</small>
 <script>
 {
 const shared={
   health:[["s-paste","Toothpaste"],["s-sun","Sunscreen"],["s-sani","Hand sanitiser and tissues"],["s-tummy","Something for an upset stomach"]],
-  papers:[["s-adapt","Plug adapter, type C or E"],["s-power","Power bank"],["s-cash","Cash in small notes (dirhams on arrival)"],["s-docs","Travel insurance and booking details"]]
+  papers:[["s-adapt","Plug adapter, only for flat-pin plugs"],["s-power","Power bank"],["s-cash","Cash in small notes (dirhams on arrival)"],["s-docs","Travel insurance and booking details"]]
 };
 const lists=[
   {k:"him",name:"His list",groups:[
@@ -88,40 +112,76 @@ const lists=[
     ["Papers, money and tech",[["f-pass","Passport"],["f-phone","Phone and charger"],["f-card","Bank card"],...shared.papers]]
   ]}
 ];
-const KEY="marrakech-pack-1",hot=window.claude?.hot,el=document.getElementById("lists");
+const KEY="marrakech-pack-1",el=document.getElementById("lists"),syncEl=document.getElementById("sync");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let st={done:{},extra:{him:[],her:[]}};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)return s}catch(e){}return null};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const row=([id,t],del)=>`<li><button class="item" data-id="${esc(id)}" aria-pressed="${!!st.done[id]}"><span class="box"></span><span class="t">${esc(t)}</span>${id.startsWith("s-")?'<span class="tag">shared</span>':""}</button>${del?`<button class="del" data-del="${esc(id)}" aria-label="Remove ${esc(t)}">×</button>`:""}</li>`;
-const ids=l=>[...l.groups.flatMap(g=>g[1].map(i=>i[0])),...st.extra[l.k].map(i=>i[0])];
-function render(){
-  el.innerHTML=lists.map(l=>{
-    const all=ids(l),n=all.filter(i=>st.done[i]).length,ex=st.extra[l.k];
-    return `<section class="${l.k}"><div class="top"><h2>${l.name}</h2><span class="count">${n} of ${all.length} packed</span></div>
-<div class="bar"><i style="width:${all.length?n/all.length*100:0}%"></i></div>
-${l.groups.map(([g,items])=>`<h3>${g}</h3><ul>${items.map(i=>row(i)).join("")}</ul>`).join("")}
-${ex.length?`<h3>Your own items</h3><ul>${ex.map(i=>row(i,1)).join("")}</ul>`:""}
+const status=t=>{syncEl.textContent=t};
+let done={},extra={him:[],her:[]},db=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done){done=s.done;extra=Object.assign({him:[],her:[]},s.extra)}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({done,extra}))}catch(e){}};
+const row=([id,t],del)=>`<li><button class="item" data-id="${esc(id)}" aria-pressed="${!!done[id]}"><span class="box"></span><span class="t">${esc(t)}</span>${id.startsWith("s-")?'<span class="tag">shared</span>':""}</button>${del?`<button class="del" data-del="${esc(id)}" aria-label="Remove ${esc(t)}">×</button>`:""}</li>`;
+const ids=l=>[...l.groups.flatMap(g=>g[1].map(i=>i[0])),...extra[l.k].map(i=>i[0])];
+
+el.innerHTML=lists.map(l=>`<section class="${l.k}"><div class="top"><h2>${l.name}</h2><span class="count" id="n-${l.k}"></span></div>
+<div class="bar"><i id="b-${l.k}"></i></div><div id="g-${l.k}"></div>
 <form data-add="${l.k}"><input id="add-${l.k}" placeholder="Add an item" aria-label="Add an item to ${l.name}" autocomplete="off"><button class="btn">Add</button></form>
-<div class="foot"><button class="btn ghost" data-reset="${l.k}">Untick all</button></div></section>`}).join("");
+<div class="foot"><button class="btn ghost" data-reset="${l.k}">Untick all</button></div></section>`).join("");
+
+function render(){
+  const f=document.activeElement,fid=f?.dataset?.id,fsec=fid&&f.closest("section").className;
+  for(const l of lists){
+    const all=ids(l),n=all.filter(i=>done[i]).length,ex=extra[l.k];
+    document.getElementById("n-"+l.k).textContent=`${n} of ${all.length} packed`;
+    document.getElementById("b-"+l.k).style.width=(all.length?n/all.length*100:0)+"%";
+    document.getElementById("g-"+l.k).innerHTML=l.groups.map(([g,items])=>`<h3>${g}</h3><ul>${items.map(i=>row(i)).join("")}</ul>`).join("")
+      +(ex.length?`<h3>Your own items</h3><ul>${ex.map(i=>row(i,1)).join("")}</ul>`:"");
+  }
+  if(fid)el.querySelector(`.${fsec} [data-id="${CSS.escape(fid)}"]`)?.focus();
 }
-function change(){save();render()}
+function fail(e){status(e&&e.code==="invalid_argument"?"You can see the lists but not tick them: ask the owner for Contributor access.":"Couldn't save that change. Try again.")}
+async function setTick(id,on){
+  if(!db){on?done[id]=true:delete done[id];saveLocal();render();return}
+  try{on?await db.doc("ticks/"+id).set({done:true,at:Date.now()}):await db.doc("ticks/"+id).delete()}catch(e){fail(e)}
+}
+async function addItem(k,t){
+  const id=k+"-x-"+Date.now();
+  if(!db){extra[k].push([id,t]);saveLocal();render();return}
+  try{await db.doc("extra/"+id).set({list:k,text:t,at:Date.now()})}catch(e){fail(e)}
+}
+async function delItem(k,id){
+  if(!db){extra[k]=extra[k].filter(i=>i[0]!==id);delete done[id];saveLocal();render();return}
+  try{await db.doc("extra/"+id).delete();if(done[id])await db.doc("ticks/"+id).delete()}catch(e){fail(e)}
+}
+
 el.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.id){const id=b.dataset.id;st.done[id]=!st.done[id];if(!st.done[id])delete st.done[id];change();el.querySelector(`.${b.closest("section").className} [data-id="${CSS.escape(id)}"]`)?.focus()}
-  else if(b.dataset.del){const k=b.closest("section").className;st.extra[k]=st.extra[k].filter(i=>i[0]!==b.dataset.del);delete st.done[b.dataset.del];change()}
-  else if(b.dataset.reset){const l=lists.find(x=>x.k===b.dataset.reset);ids(l).forEach(i=>delete st.done[i]);change()}
+  if(b.dataset.id)setTick(b.dataset.id,!done[b.dataset.id]);
+  else if(b.dataset.del)delItem(b.closest("section").className,b.dataset.del);
+  else if(b.dataset.reset){const l=lists.find(x=>x.k===b.dataset.reset);ids(l).filter(i=>done[i]).forEach(i=>setTick(i,false))}
 });
 el.addEventListener("submit",e=>{
   e.preventDefault();const k=e.target.dataset.add,inp=e.target.querySelector("input"),t=inp.value.trim();if(!t)return;
-  st.extra[k].push([k[0]+"x-"+Date.now(),t]);change();document.getElementById("add-"+k).focus();
+  inp.value="";addItem(k,t);inp.focus();
 });
-function start(d){
-  st=(d&&d.done)?d:(load()||st);
-  st.extra=Object.assign({him:[],her:[]},st.extra);
-  render();hot?.snapshot?.(()=>st);
-}
-hot?.ready?hot.ready(start):start(hot?.data??{});
+render();
+
+(async()=>{
+  const d=await window.claude?.use?.("db").catch(()=>null);
+  if(!d){status("Sync isn't available here, so ticks are saved on this device only.");return}
+  db=d;
+  const got={t:0,e:0};
+  let timer=setTimeout(()=>status("Can't reach sync yet, so ticks may be out of date."),10000);
+  const ok=()=>{if(got.t&&got.e){clearTimeout(timer);status("Ticks sync live between your phones.")}};
+  const err=()=>{clearTimeout(timer);status("Sync stopped. Reopen the page to reconnect.")};
+  done={};extra={him:[],her:[]};render();status("Connecting…");
+  db.collection("ticks").onSnapshot(s=>{
+    done={};s.docs.forEach(x=>{if(x.data()?.done)done[x.id]=true});
+    if(!s.metadata.fromCache){got.t=1;ok()}render();
+  },err);
+  db.collection("extra").orderBy("at").onSnapshot(s=>{
+    extra={him:[],her:[]};s.docs.forEach(x=>{const v=x.data();if(v&&extra[v.list])extra[v.list].push([x.id,String(v.text??"")])});
+    if(!s.metadata.fromCache){got.e=1;ok()}render();
+  },err);
+})();
 }
 </script>
 </body>
