@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marrakech packing lists</title>
-<meta name="claude:search" content="Two tick-off packing checklists for a one-week city trip to Marrakech in December, one for him and one for her. Tap an item to mark it packed, watch each list's progress bar fill, add your own items or reset a list. A shared to-do list covers jobs before the trip, like charging devices and downloading films for the flight. Ticks sync live between everyone who has the page open, and a drawing shows which plug types fit. Warm terracotta and blue colours with a drawn Moroccan arch; a travel packing checklist or to-do list.">
+<meta name="claude:search" content="Two tick-off packing checklists for a one-week city trip to Marrakech in December, one for him and one for her. Tap an item to mark it packed, watch each list's progress bar fill, add your own items or reset a list. A shared to-do list covers jobs before the trip, like charging devices and downloading films for the flight, and a shared hand luggage list covers what to keep with you on the plane. Ticks sync live between everyone who has the page open, and a drawing shows which plug types fit. Warm terracotta and blue colours with a drawn Moroccan arch; a travel packing checklist or to-do list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4e6d8,#1b1210);--ink:light-dark(#2a1a14,#f4e6d8);--soft:light-dark(#7a5a4c,#c4a898);--line:light-dark(#e2cbb8,#3a2a24);--head:light-dark(#b4472c,#6a2616);--blue:light-dark(#2846a8,#7d97f2);--terra:light-dark(#b4472c,#f08a6a);--gold:light-dark(#8a5a00,#f2b330);--sun:#f2b330}
+:root{color-scheme:light dark;--bg:light-dark(#f4e6d8,#1b1210);--ink:light-dark(#2a1a14,#f4e6d8);--soft:light-dark(#7a5a4c,#c4a898);--line:light-dark(#e2cbb8,#3a2a24);--head:light-dark(#b4472c,#6a2616);--blue:light-dark(#2846a8,#7d97f2);--terra:light-dark(#b4472c,#f08a6a);--gold:light-dark(#8a5a00,#f2b330);--plum:light-dark(#7a2e5c,#e59ac8);--sun:#f2b330}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -25,6 +25,7 @@ main{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto
 section{--c:var(--blue)}
 section.her{--c:var(--terra)}
 section.todo{--c:var(--gold)}
+section.cabin{--c:var(--plum)}
 h2{font:700 clamp(28px,4vw,38px)/1.05 Rubik,system-ui,sans-serif;margin:0;color:var(--c)}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
 .count{color:var(--soft);font-weight:600}
@@ -103,6 +104,13 @@ const lists=[
     ["Travel admin",[["t-pass","Check both passports are valid for the whole trip"],["t-checkin","Check in online and save the boarding passes"],["t-book","Save the hotel and transfer bookings offline"],["t-bag","Check the baggage allowance"],["t-roam","Check phone roaming or get a travel eSIM"],["t-cards","Check your bank cards work abroad"],["t-ins","Save the travel insurance number"]]],
     ["Home",[["t-plants","Water the plants or ask someone to"],["t-fridge","Empty the fridge of things that will spoil"],["t-bins","Take out the bins"],["t-heat","Turn the heating down"],["t-ooo","Set an out-of-office reply"]]],
     ["Travel day",[["t-liq","Put liquids under 100 ml in a clear bag"],["t-carry","Chargers, cables and medicines in hand luggage"],["t-ride","Sort out how you're getting to the airport"],["t-lock","Lock up and check the windows"]]]
+  ]},
+  {k:"cabin",name:"Hand luggage",groups:[
+    ["Papers and money",[["c-pass","Both passports"],["c-board","Boarding passes, on phone or printed"],["c-wallet","Wallets and bank cards"],["c-euro","Euros to change on arrival"],["c-addr","Hotel address and transfer details, saved offline"],["c-pen","Pen for any arrival forms"],["c-keys","House keys, for the way home"]]],
+    ["Tech",[["c-tablet","Tablet with the downloaded films"],["c-head","Headphones, plus a wired pair or adapter for seat screens"],["c-power","Power bank (not allowed in checked bags)"],["c-cables","Charging cables for phones and tablet"]]],
+    ["Comfort",[["c-layer","Warm layer or scarf, as cabins get cold"],["c-pillow","Neck pillow"],["c-mask","Eye mask and earplugs"],["c-glass","Glasses and sunglasses"],["c-bottle","Empty water bottle to fill after security"],["c-snack","Snacks"],["c-gum","Chewing gum, for ear pressure"]]],
+    ["Liquids bag and health",[["c-liq","Clear bag with liquids under 100 ml"],["c-meds","Medicines you take, in their packaging"],["c-tummy","Something for an upset stomach or travel sickness"],["c-wipes","Tissues, wipes and hand sanitiser"],["c-lip","Lip balm and hand cream"]]],
+    ["If a suitcase is late",[["c-spare","A change of underwear and a T-shirt each"],["c-brush","Toothbrushes and travel toothpaste"]]]
   ]},
   {k:"him",name:"His list",groups:[
     ["Clothes",[["h-und","Underwear ×7"],["h-sock","Socks ×7"],["h-tee","T-shirts ×4"],["h-shirt","Long-sleeved shirts ×3"],["h-trou","Chinos or jeans ×2"],["h-swe","Light sweater"],["h-jack","Warm jacket or fleece for evenings"],["h-sleep","Sleepwear"],["h-swim","Swimwear, for a hammam or heated pool"]]],
