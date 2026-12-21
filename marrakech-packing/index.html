@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marrakech packing lists</title>
+<meta name="claude:search" content="Two tick-off packing checklists for a one-week city trip to Marrakech in December, one for him and one for her. Tap an item to mark it packed, watch each list's progress bar fill, add your own items or reset a list. A shared to-do list covers jobs before the trip, like charging devices and downloading films for the flight, and a shared hand luggage list covers what to keep with you on the plane. Ticks sync live between everyone who has the page open, and a drawing shows which plug types fit. Warm terracotta and blue colours with a drawn Moroccan arch; a travel packing checklist or to-do list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4e6d8,#1b1210);--ink:light-dark(#2a1a14,#f4e6d8);--soft:light-dark(#7a5a4c,#c4a898);--line:light-dark(#e2cbb8,#3a2a24);--head:light-dark(#b4472c,#6a2616);--blue:light-dark(#2846a8,#7d97f2);--terra:light-dark(#b4472c,#f08a6a);--gold:light-dark(#8a5a00,#f2b330);--plum:light-dark(#7a2e5c,#e59ac8);--sun:#f2b330}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--head);color:#fff6ee}
+header div.in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Rubik,system-ui,sans-serif;margin:0 0 12px}
+header p{margin:0;max-width:62ch;font-size:17px}
+header .sync{margin-top:10px;font-size:14px;opacity:.85}
+header svg{width:clamp(84px,16vw,160px);height:auto;display:block;margin-bottom:calc(-1*clamp(24px,4vw,56px))}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,56px)}
+section{--c:var(--blue)}
+section.her{--c:var(--terra)}
+section.todo{--c:var(--gold)}
+section.cabin{--c:var(--plum)}
+h2{font:700 clamp(28px,4vw,38px)/1.05 Rubik,system-ui,sans-serif;margin:0;color:var(--c)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.count{color:var(--soft);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .25s}
+h3{font:500 17px/1.3 Rubik,system-ui,sans-serif;margin:24px 0 4px;color:var(--soft)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.item{flex:1;display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 2px;background:none;border:0;text-align:left}
+.box{flex:none;width:24px;height:24px;border:2px solid var(--c);border-radius:6px;display:grid;place-items:center}
+.item[aria-pressed=true] .box{background:var(--c)}
+.item[aria-pressed=true] .box::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.item[aria-pressed=true] .t{text-decoration:line-through;color:var(--soft)}
+.tag{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap}
+.del{flex:none;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:22px;line-height:1}
+form{display:flex;gap:8px;margin-top:20px}
+input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--c);background:var(--c);color:var(--bg);font-weight:600}
+.ghost{background:none;color:var(--c)}
+.foot{margin-top:16px}
+.plugs{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 32px;align-items:center;padding-bottom:0}
+.plugs svg{width:100%;height:auto;display:block}
+.plugs h2{color:var(--ink);margin-bottom:8px}
+.plugs p{margin:0;max-width:62ch}
+@media(max-width:640px){.plugs{grid-template-columns:minmax(0,1fr)}.plugs svg{max-width:340px}}
+small{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div>
+<h1>Marrakech packing lists</h1>
+<p>One week in December, city only. Days around 18–20 °C and sunny, nights down to about 5 °C, so pack layers and cover up in the medina. Tap an item when it's in the bag.</p>
+<p class="sync" id="sync">Connecting…</p>
+</div>
+<svg viewBox="0 0 160 200" aria-hidden="true">
+<path d="M0 200V70Q0 0 80 0T160 70V200Z" fill="#8e3420"/>
+<path d="M22 200V88Q22 52 40 38A60 60 0 0 1 120 38Q138 52 138 88V200Z" fill="#f2b330"/>
+<path d="M34 200V92Q34 62 50 50A46 46 0 0 1 110 50Q126 62 126 92V200Z" fill="#2846a8"/>
+<path d="M80 50V200" stroke="#1c3380" stroke-width="3"/>
+<circle cx="70" cy="130" r="4" fill="#f2b330"/><circle cx="90" cy="130" r="4" fill="#f2b330"/>
+<path d="M34 92Q34 62 50 50A46 46 0 0 1 80 42V60A30 30 0 0 0 48 96Z" fill="#fff" opacity=".12"/>
+</svg>
+</div></header>
+<div class="band plugs" id="plugs">
+<svg viewBox="0 0 340 150" role="img" aria-label="Front view of a type C plug, slim with two round pins, and a type E plug, round with two round pins and a hole for the socket's earth pin">
+<rect x="14" y="36" width="132" height="64" rx="32" fill="#f7f1ec" stroke="#8e7a6e" stroke-width="3"/>
+<rect x="22" y="42" width="116" height="20" rx="10" fill="#fff" opacity=".6"/>
+<circle cx="52" cy="68" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/><circle cx="108" cy="68" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/>
+<text x="80" y="134" text-anchor="middle" fill="currentColor" font-family="Rubik,system-ui,sans-serif" font-size="18" font-weight="700">Type C</text>
+<circle cx="250" cy="68" r="52" fill="#f7f1ec" stroke="#8e7a6e" stroke-width="3"/>
+<path d="M210 48A46 46 0 0 1 290 48" stroke="#fff" stroke-width="10" fill="none" opacity=".6" stroke-linecap="round"/>
+<circle cx="250" cy="34" r="9" fill="#5a4a42"/>
+<circle cx="222" cy="74" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/><circle cx="278" cy="74" r="8" fill="#a9a9b3" stroke="#6d6d78" stroke-width="2"/>
+<text x="250" y="142" text-anchor="middle" fill="currentColor" font-family="Rubik,system-ui,sans-serif" font-size="18" font-weight="700">Type E</text>
+</svg>
+<div>
+<h2>Plugs to bring</h2>
+<p>Sockets in Marrakech take type C and type E plugs at 220 V, like most of mainland Europe. Round two-pin European plugs, including the chunkier grounded kind, usually fit straight in. You only need an adapter for flat-pin plugs, such as UK or US ones. Phone and laptop chargers marked 100–240 V work as they are.</p>
+</div>
+</div>
+<main class="band" id="lists"></main>
+<small>Items marked "shared" only need packing once; ticking one ticks it on both lists.</small>
+<script>
+{
+const shared={
+  health:[["s-paste","Toothpaste"],["s-sun","Sunscreen"],["s-sani","Hand sanitiser and tissues"],["s-tummy","Something for an upset stomach"]],
+  papers:[["s-adapt","Plug adapter, only for flat-pin plugs"],["s-power","Power bank"],["s-cash","Cash in small notes (dirhams on arrival)"],["s-docs","Travel insurance and booking details"]]
+};
+const lists=[
+  {k:"todo",name:"Before you go",groups:[
+    ["Charge and download",[["t-tablet","Charge the tablet"],["t-phones","Charge both phones"],["t-power","Charge the power bank"],["t-phones2","Charge headphones"],["t-movies","Download movies and shows for the plane"],["t-music","Download music, podcasts or audiobooks"],["t-maps","Download an offline map of Marrakech"],["t-trans","Download offline French and Arabic for a translation app"],["t-air","Install the airline app"]]],
+    ["Travel admin",[["t-pass","Check both passports are valid for the whole trip"],["t-checkin","Check in online and save the boarding passes"],["t-book","Save the hotel and transfer bookings offline"],["t-bag","Check the baggage allowance"],["t-roam","Check phone roaming or get a travel eSIM"],["t-cards","Check your bank cards work abroad"],["t-ins","Save the travel insurance number"]]],
+    ["Home",[["t-plants","Water the plants or ask someone to"],["t-fridge","Empty the fridge of things that will spoil"],["t-bins","Take out the bins"],["t-heat","Turn the heating down"],["t-ooo","Set an out-of-office reply"]]],
+    ["Travel day",[["t-liq","Put liquids under 100 ml in a clear bag"],["t-carry","Chargers, cables and medicines in hand luggage"],["t-ride","Sort out how you're getting to the airport"],["t-lock","Lock up and check the windows"]]]
+  ]},
+  {k:"cabin",name:"Hand luggage",groups:[
+    ["Papers and money",[["c-pass","Both passports"],["c-board","Boarding passes, on phone or printed"],["c-wallet","Wallets and bank cards"],["c-euro","Euros to change on arrival"],["c-addr","Hotel address and transfer details, saved offline"],["c-pen","Pen for any arrival forms"],["c-keys","House keys, for the way home"]]],
+    ["Tech",[["c-tablet","Tablet with the downloaded films"],["c-head","Headphones, plus a wired pair or adapter for seat screens"],["c-power","Power bank (not allowed in checked bags)"],["c-phonechg","Phone chargers, plug and cable"],["c-cables","Charging cables for phones and tablet"]]],
+    ["Comfort",[["c-layer","Warm layer or scarf, as cabins get cold"],["c-pillow","Neck pillow"],["c-mask","Eye mask and earplugs"],["c-glass","Glasses and sunglasses"],["c-lens","Lens case and travel-size lens solution, under 100 ml"],["c-bottle","Empty water bottle to fill after security"],["c-snack","Snacks"],["c-gum","Chewing gum, for ear pressure"]]],
+    ["Liquids bag and health",[["c-liq","Clear bag with liquids under 100 ml"],["c-meds","Medicines you take, in their packaging"],["c-tummy","Something for an upset stomach or travel sickness"],["c-wipes","Tissues, wipes and hand sanitiser"],["c-lip","Lip balm and hand cream"]]],
+    ["If a suitcase is late",[["c-spare","A change of underwear and a T-shirt each"],["c-brush","Toothbrushes and travel toothpaste"]]]
+  ]},
+  {k:"him",name:"His list",groups:[
+    ["Clothes",[["h-und","Underwear ×7"],["h-sock","Socks ×7"],["h-tee","T-shirts ×4"],["h-shirt","Long-sleeved shirts ×3"],["h-trou","Chinos or jeans ×2"],["h-swe","Light sweater"],["h-jack","Warm jacket or fleece for evenings"],["h-sleep","Sleepwear"],["h-swim","Swimwear, for a hammam or heated pool"]]],
+    ["Shoes",[["h-walk","Comfy walking shoes"],["h-sand","Sandals"]]],
+    ["Bag and sun",[["h-bag","Crossbody bag or daypack"],["h-glass","Sunglasses"],["h-lip","Lip balm"]]],
+    ["Toiletries and health",[["h-brush","Toothbrush"],["h-deo","Deodorant"],["h-razor","Razor"],["h-meds","Your own medicines"],...shared.health]],
+    ["Papers, money and tech",[["h-pass","Passport"],["h-phone","Phone and charger"],["h-card","Bank card"],...shared.papers]]
+  ]},
+  {k:"her",name:"Her list",groups:[
+    ["Clothes",[["f-und","Underwear ×7"],["f-sock","Socks ×7"],["f-skirt","Midi or maxi skirts or dresses ×3"],["f-trou","Long trousers ×2"],["f-top","Tops that cover the shoulders ×4"],["f-long","Long-sleeved tops ×2"],["f-swe","Light sweater or cardigan"],["f-jack","Warm jacket or fleece for evenings"],["f-scarf","Light scarf"],["f-sleep","Sleepwear"],["f-swim","Swimwear, for a hammam or heated pool"]]],
+    ["Shoes",[["f-walk","Comfy walking shoes"],["f-sand","Sandals"]]],
+    ["Bag and sun",[["f-bag","Crossbody bag or daypack"],["f-glass","Sunglasses"],["f-lip","Lip balm"]]],
+    ["Toiletries and health",[["f-brush","Toothbrush"],["f-deo","Deodorant"],["f-hair","Hairbrush and hair ties"],["f-meds","Your own medicines"],["f-lens","Contact lenses for the week, plus spares"],["f-sol","Lens solution and lens case"],["f-specs","Glasses in a hard case"],...shared.health]],
+    ["Papers, money and tech",[["f-pass","Passport"],["f-phone","Phone and charger"],["f-card","Bank card"],...shared.papers]]
+  ]}
+];
+const KEY="marrakech-pack-1",el=document.getElementById("lists"),syncEl=document.getElementById("sync");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const status=t=>{syncEl.textContent=t};
+const blank=()=>Object.fromEntries(lists.map(l=>[l.k,[]]));
+let done={},extra=blank(),db=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done){done=s.done;extra=Object.assign(blank(),s.extra)}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({done,extra}))}catch(e){}};
+const row=([id,t],del)=>`<li><button class="item" data-id="${esc(id)}" aria-pressed="${!!done[id]}"><span class="box"></span><span class="t">${esc(t)}</span>${id.startsWith("s-")?'<span class="tag">shared</span>':""}</button>${del?`<button class="del" data-del="${esc(id)}" aria-label="Remove ${esc(t)}">×</button>`:""}</li>`;
+const ids=l=>[...l.groups.flatMap(g=>g[1].map(i=>i[0])),...extra[l.k].map(i=>i[0])];
+
+el.innerHTML=lists.map(l=>`<section class="${l.k}"><div class="top"><h2>${l.name}</h2><span class="count" id="n-${l.k}"></span></div>
+<div class="bar"><i id="b-${l.k}"></i></div><div id="g-${l.k}"></div>
+<form data-add="${l.k}"><input id="add-${l.k}" placeholder="Add an item" aria-label="Add an item to ${l.name}" autocomplete="off"><button class="btn">Add</button></form>
+<div class="foot"><button class="btn ghost" data-reset="${l.k}">Untick all</button></div></section>`).join("");
+
+function render(){
+  const f=document.activeElement,fid=f?.dataset?.id,fsec=fid&&f.closest("section").className;
+  for(const l of lists){
+    const all=ids(l),n=all.filter(i=>done[i]).length,ex=extra[l.k];
+    document.getElementById("n-"+l.k).textContent=`${n} of ${all.length} ${l.k==="todo"?"done":"packed"}`;
+    document.getElementById("b-"+l.k).style.width=(all.length?n/all.length*100:0)+"%";
+    document.getElementById("g-"+l.k).innerHTML=l.groups.map(([g,items])=>`<h3>${g}</h3><ul>${items.map(i=>row(i)).join("")}</ul>`).join("")
+      +(ex.length?`<h3>Your own items</h3><ul>${ex.map(i=>row(i,1)).join("")}</ul>`:"");
+  }
+  if(fid)el.querySelector(`.${fsec} [data-id="${CSS.escape(fid)}"]`)?.focus();
+}
+function fail(e){status(e&&e.code==="invalid_argument"?"You can see the lists but not tick them: ask the owner for Contributor access.":"Couldn't save that change. Try again.")}
+async function setTick(id,on){
+  if(!db){on?done[id]=true:delete done[id];saveLocal();render();return}
+  try{on?await db.doc("ticks/"+id).set({done:true,at:Date.now()}):await db.doc("ticks/"+id).delete()}catch(e){fail(e)}
+}
+async function addItem(k,t){
+  const id=k+"-x-"+Date.now();
+  if(!db){extra[k].push([id,t]);saveLocal();render();return}
+  try{await db.doc("extra/"+id).set({list:k,text:t,at:Date.now()})}catch(e){fail(e)}
+}
+async function delItem(k,id){
+  if(!db){extra[k]=extra[k].filter(i=>i[0]!==id);delete done[id];saveLocal();render();return}
+  try{await db.doc("extra/"+id).delete();if(done[id])await db.doc("ticks/"+id).delete()}catch(e){fail(e)}
+}
+
+el.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.id)setTick(b.dataset.id,!done[b.dataset.id]);
+  else if(b.dataset.del)delItem(b.closest("section").className,b.dataset.del);
+  else if(b.dataset.reset){const l=lists.find(x=>x.k===b.dataset.reset);ids(l).filter(i=>done[i]).forEach(i=>setTick(i,false))}
+});
+el.addEventListener("submit",e=>{
+  e.preventDefault();const k=e.target.dataset.add,inp=e.target.querySelector("input"),t=inp.value.trim();if(!t)return;
+  inp.value="";addItem(k,t);inp.focus();
+});
+render();
+
+(async()=>{
+  const d=await window.claude?.use?.("db").catch(()=>null);
+  if(!d){status("Sync isn't available here, so ticks are saved on this device only.");return}
+  db=d;
+  const got={t:0,e:0};
+  let timer=setTimeout(()=>status("Can't reach sync yet, so ticks may be out of date."),10000);
+  const ok=()=>{if(got.t&&got.e){clearTimeout(timer);status("Ticks sync live between your phones.")}};
+  const err=()=>{clearTimeout(timer);status("Sync stopped. Reopen the page to reconnect.")};
+  done={};extra=blank();render();status("Connecting…");
+  db.collection("ticks").onSnapshot(s=>{
+    done={};s.docs.forEach(x=>{if(x.data()?.done)done[x.id]=true});
+    if(!s.metadata.fromCache){got.t=1;ok()}render();
+  },err);
+  db.collection("extra").orderBy("at").onSnapshot(s=>{
+    extra=blank();s.docs.forEach(x=>{const v=x.data();if(v&&extra[v.list])extra[v.list].push([x.id,String(v.text??"")])});
+    if(!s.metadata.fromCache){got.e=1;ok()}render();
+  },err);
+})();
+}
+</script>
+</body>
+</html>
